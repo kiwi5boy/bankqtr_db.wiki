@@ -125,11 +125,25 @@ _both halves_ of it.** `72 of the 72 non-filing depositories resolve, for 2,749
 quarterly rows` is safe — `sought`, `resolved` and `rows` are all recorded by the
 same build, so the sentence stays internally consistent however it moves.
 
-[Extending to 2013](Extending-to-2013) fails that test and is left alone. Its
-figures are paired with counterparts nothing records — `1,648 x 456`, `29 of 31
-banks`, quality flags `363 → 330`. Refreshing one side of such a pair would
-produce a claim that was never true of any build, which is worse than a stale
-one. That page carries a note saying so.
+[Extending to 2013](Extending-to-2013) is split by that test, and the split is
+worth understanding because most build records will look the same.
+
+Figures describing the panel *as it stands* pass, once both halves are made
+computable. `N of 31 banks have all 28 quarters of 2013-2019` was not
+automatable until `_early_coverage()` derived the count *and* the exceptions
+from the panel together; now it is, and wrapping it corrected a claim that had
+gone wrong in three places at once. The determinism check's `1,648 x 456`
+likewise — the fact count was current and the column count was 92 behind.
+
+Figures measuring *what one change did* fail it and are left alone: `newly
+populated 6,162`, `changed 516`, element usage like "at 9 of 29 banks". These
+came from diffing two builds during development and no artefact records either
+side. `363 → 330` fails twice over, having been measured on a 2020-start panel
+whose flag population is not the current one's.
+
+The rule that falls out: **if you cannot recompute every number in a sentence,
+do not wrap any of them.** A half-refreshed sentence states something no build
+ever produced, which is worse than a stale one.
 
 This is also why `scripts/build_call_panel.py` records `partition` and `tfr` in
 its build info: those numbers were previously only logged, and a figure that

@@ -1,13 +1,23 @@
 *The build record for the XBRL back-extension: what the pre-CECL dialect required,
 what the plan got wrong, and what it changed in the rows that already existed.*
 
-> **The figures on this page are as-measured, and are not kept in sync with the
-> live panel.** Unlike the counts elsewhere in this wiki, they are not wrapped in
-> [stats sentinels](Extending#counts-quoted-in-prose), because almost every one is
-> half of a pair measured together by hand — `1,648 x 456`, `29 of 31 banks`,
-> quality flags `363 → 330`. Nothing records the other half, so refreshing one
-> side would produce a claim that was never true of any build. Read them as
-> observations from the run that produced them.
+> **Two kinds of number appear on this page.**
+>
+> Figures describing the panel *as it stands* — its shape, its input fact count,
+> how completely the pre-CECL window is populated — are wrapped in
+> [stats sentinels](Extending#counts-quoted-in-prose) and tracked automatically.
+> Wrapping them found three stale claims: the panel was `1,648 x 456` and is now
+> 548 columns wide, and the coverage sentence had both its count and its
+> exceptions out of date.
+>
+> Figures measuring *what one change did* — `newly populated 6,162`,
+> `changed 516`, quality flags `363 → 330`, element usage like "at 9 of 29
+> banks" — are **as-measured and deliberately not tracked**. They were produced
+> by diffing two builds during development, and no artefact records either side.
+> `363 → 330` was also measured on a 2020-start panel, which carries a different
+> population from today's 2013-start one, so refreshing the second number
+> against the current build would not even be comparing like with like. Read
+> them as observations from the run that produced them.
 
 
 Findings from a feasibility pass, recorded before any code changed. Every
@@ -31,9 +41,10 @@ post-CECL dialect. Teach them the legacy names and the panel fills in.
   against five FY2013 10-Ks picked the right file every time
   (`usb-20131231.xml`, `jpm-20131231.xml`, `wfc-20131231.xml`,
   `rf-20131231.xml`, `mtb-20131231.xml`).
-* Universe coverage is not the constraint: **29 of 31 banks have all 28
-  quarters of 2013-2019**. Citizens starts 2014Q3 and Synchrony 2014Q2 --
-  their IPOs, not a gap in the crawler.
+* Universe coverage is not the constraint: **<!--stats:edgar-early-complete-->30<!--/stats--> of <!--stats:edgar-banks-->31<!--/stats--> banks have all
+  <!--stats:edgar-early-quarters-->28<!--/stats--> quarters of 2013-2019**. Short of it, with the quarters each
+  carries: `<!--stats:edgar-early-short-->CFG 26<!--/stats-->` -- registration dates rather than a gap in
+  the crawler.
 * IR is reachable further back than the current window. The Q4 feeds return
   documents from 2007 (RF), 2010 (KEY), 2012 (FITB) and 2014 (USB), and the
   `edgar8k` route is year-agnostic.
@@ -564,8 +575,8 @@ than merely fast:
 
 That last point was verified rather than argued: building the whole panel
 serially (`BANKQTR_WORKERS=1`) and in parallel gives byte-identical output --
-the same 339,180 facts and the same 1,648 x 456 panel, `DataFrame.equals` true
-for both.
+the same <!--stats:edgar-input-xbrl-facts-->339,180<!--/stats--> facts and the same
+<!--stats:edgar-rows-->1,648<!--/stats--> x <!--stats:edgar-cols-->548<!--/stats--> panel, `DataFrame.equals` true for both.
 
 | | before | after |
 |---|---|---|
@@ -612,7 +623,7 @@ quietly lost a tenth of their value. At one *thousandth* -- still 150x the
 worst rounding across a handful of components reported in millions -- the
 identity fires and the coincidence does not.
 
-One row in 1,648 changes: Wells Fargo 2022Q3, 1.327tn to **931.3bn**, and
+One row in <!--stats:edgar-rows-->1,648<!--/stats--> changes: Wells Fargo 2022Q3, 1.327tn to **931.3bn**, and
 `loans_to_assets` with it, from 70.7% to 49.6%.
 
 `taxonomy.OVERLAPPING` is retired in the same change. It declared this hazard
