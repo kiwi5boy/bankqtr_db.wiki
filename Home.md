@@ -76,6 +76,6 @@ charge-off entering the panel as a $1.4bn recovery, Bank of America's $225bn
 performing book reported as 30-day delinquency, US Bancorp's leveraged lending at
 $1.18 trillion against a $381bn loan book.
 
-That is why there are <!--stats:tests-->308<!--/stats--> tests for what is nominally a data pull, why scale that
+That is why there are <!--stats:tests-->380<!--/stats--> tests for what is nominally a data pull, why scale that
 cannot be established is dropped rather than guessed, and why coverage is
 reported rather than assumed. The catalogue is on [Traps](Traps).

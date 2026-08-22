@@ -8,7 +8,7 @@ uv run pytest tests/ -q
 uv run ruff check .
 ```
 
-<!--stats:tests-->308<!--/stats--> tests across both builds. Every one corresponds to a defect that produced
+<!--stats:tests-->380<!--/stats--> tests across both builds. Every one corresponds to a defect that produced
 plausible but wrong numbers during development — the dangerous kind, since
 nothing raises and the panel still renders. `tests/test_callrpt.py` and
 `tests/test_lineage.py` cover the FFIEC path and need no cached data for all
