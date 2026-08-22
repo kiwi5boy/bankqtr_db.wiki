@@ -107,7 +107,7 @@ On the EDGAR panel that is the accepted limitation — each category independent
 picks the disclosure signature that populates it best, so two can come from
 different tables and are not guaranteed mutually exclusive. That is exactly what
 `mix_coverage_pct` measures. On the FFIEC panel it should not happen: across
-30,802 charter-quarters there is **one** genuine over-count, M&T at 2003Q1, of
+<!--stats:ffiec-partition-checked-->30,802<!--/stats--> charter-quarters there is **one** genuine over-count, M&T at 2003Q1, of
 $8,000 on a $70bn book — the filer's own rounding.
 
 **Categories sum to less than total loans (FFIEC).**

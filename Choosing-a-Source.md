@@ -79,8 +79,8 @@ the point:
 On the EDGAR side it is an *estimate of coherence* — categories may overlap or be
 partial, so filter on it before ranking peers. On the FFIEC side it is an
 **arithmetic identity**, and a departure from 100 is a measurable quantity of
-loans in no category. Across 30,802 charter-quarters the leaves tie to RC-C's own
-total exactly in 29,249 of them (95.0%).
+loans in no category. Across <!--stats:ffiec-partition-checked-->30,802<!--/stats--> charter-quarters the leaves tie to
+RC-C's own total exactly in <!--stats:ffiec-partition-tied-->29,249<!--/stats--> of them (<!--stats:ffiec-partition-tied-pct-->95.0<!--/stats-->%).
 
 See [EDGAR Panel](EDGAR-Panel) for why the XBRL figure cannot be an identity, and
 [Call Reports](Call-Reports) for what the residual is when it is not 100.

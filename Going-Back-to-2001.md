@@ -9,8 +9,9 @@ The panel's floor is 2001Q1, and before 2013 — and in a good many quarters
 after — the organisation summed is not the 2026 RSSD's own subtree but its
 **lineage**: every predecessor later merged, acquired or failed into it, for
 every quarter that predecessor still stood on its own. `rssd_lineage.csv` is
-the map (1,654 predecessors of 38 firms; 95 of them FDIC-assisted failures,
-125 acquisitions that NIC records only as a change of control),
+the map (<!--stats:lineage-predecessors-->1,654<!--/stats--> predecessors of <!--stats:ffiec-banks-->38<!--/stats--> firms;
+<!--stats:lineage-fdic-assisted-->95<!--/stats--> of them FDIC-assisted failures, <!--stats:lineage-acquisitions-->125<!--/stats--> acquisitions
+that NIC records only as a change of control),
 and every bank-quarter says how much of it is reconstructed:
 
 | Column | Meaning |
@@ -81,12 +82,12 @@ network.
 
 | | Without `--tfr` | With |
 |---|---:|---:|
-| bank-quarters | 3,676 | **3,741** |
-| charter-quarters | 30,802 | **32,244** |
+| bank-quarters | <!--stats:plain-bank-quarters-->3,676<!--/stats--> | **<!--stats:ffiec-bank-quarters-->3,763<!--/stats-->** |
+| charter-quarters | <!--stats:plain-charter-quarters-->30,802<!--/stats--> | **<!--stats:ffiec-charter-quarters-->32,283<!--/stats-->** |
 | JPMorgan's 2008Q3 loan growth | **+44.2%** | −2.0% |
 
-69 of the 69 non-filing depositories in this universe's lineages resolve, for
-2,524 quarterly rows. Washington Mutual arrives as a $307bn bank whose
+<!--stats:thrift-resolved-->72<!--/stats--> of the <!--stats:thrift-sought-->72<!--/stats--> non-filing depositories in this universe's lineages
+resolve, for <!--stats:thrift-rows-->2,749<!--/stats--> quarterly rows. Washington Mutual arrives as a $307bn bank whose
 nonaccruals run 2.9 → 9.7 $bn through 2007–2008, which is the observation the
 long window exists for.
 
@@ -101,9 +102,9 @@ on every build rather than asserting them:
 
 | Identity | Settles | Held |
 |---|---|---:|
-| `LNLSGR − LNATRES == LNLSNET` | gross loans, not loans net of the allowance | 2,524 / 2,524 |
-| `NALNLS + P9ASSET == NCLNLS` | nonaccrual **loans**, not nonaccrual assets | 2,517 / 2,524 |
-| `DRLNLS − CRLNLS == NTLNLS` | the two sides of the charge-off, not the net figure | 2,524 / 2,524 |
+| `LNLSGR − LNATRES == LNLSNET` | gross loans, not loans net of the allowance | <!--stats:thrift-identity-gross-less-allowance-is-net-->2,749 / 2,749<!--/stats--> |
+| `NALNLS + P9ASSET == NCLNLS` | nonaccrual **loans**, not nonaccrual assets | <!--stats:thrift-identity-noncurrent-is-nonaccrual-plus-90-->2,742 / 2,749<!--/stats--> |
+| `DRLNLS − CRLNLS == NTLNLS` | the two sides of the charge-off, not the net figure | <!--stats:thrift-identity-charge-offs-less-recoveries-is-net-->2,749 / 2,749<!--/stats--> |
 
 The second is the BankFind form of the trap that put nonaccrual owner-occupied
 CRE at $1m on the RC-N side. The third matters because `panel.with_nco` builds
@@ -119,10 +120,10 @@ Four things it deliberately does not do:
   breakdown does not partition the way RC-C does, so a bank-quarter that
   includes one has loan categories the RC-C total does not cover, and
   `rcc_residual` reads as an over-count. It is therefore left **null** on
-  those rows: 796 of 3,763 under `--tfr`, including M&T at 2003Q1, the single
+  those rows: <!--stats:ffiec-partition-unchecked-->796<!--/stats--> of <!--stats:ffiec-bank-quarters-->3,763<!--/stats--> under `--tfr`, including M&T at 2003Q1, the single
   genuine over-count in the panel. The evidence is not lost, because it lives
-  a level down — the partition still runs over all 30,802 Call Report
-  charter-quarters and still ties for 29,249. A build without `--tfr` keeps
+  a level down — the partition still runs over all <!--stats:ffiec-partition-checked-->30,802<!--/stats--> Call
+  Report charter-quarters and still ties for <!--stats:ffiec-partition-tied-->29,249<!--/stats-->. A build without `--tfr` keeps
   the holding-level check on every row. **That is the trade: the thrifts or
   the cross-foot, per bank-quarter.**
 - **A charter that filed keeps its Call Report row.** The thrifts moved onto
@@ -151,7 +152,7 @@ organisations that were later merged, acquired or failed into what is now
 each 2026 DFAST institution. This note records what that required, what it
 changed in the 2013–2026 rows that already existed, and what a user of the
 longer window has to know. The shorter, operational version is in
-[README](../README.md#going-back-to-2001); the decision log for every
+[the summary above](Going-Back-to-2001#using-the-long-window); the decision log for every
 variable is in `data/out/call_panel_build_info.json`.
 
 ```bash
@@ -289,16 +290,17 @@ Three steps, because which institutions are missing is a property of the panel
 — it depends on the lineages — and because fetching and building stay separate
 here as everywhere else: `build_call_panel --tfr` reads only the cache.
 
-`callrpt_db/tfr.py` does the work. 69 of the 69 non-filing depositories in
-this universe's lineages resolve, for 2,524 quarterly rows over 2001–2012,
+`callrpt_db/tfr.py` does the work. <!--stats:thrift-resolved-->72<!--/stats--> of the <!--stats:thrift-sought-->72<!--/stats--> non-filing
+depositories in this universe's lineages resolve, for <!--stats:thrift-rows-->2,749<!--/stats--> quarterly
+rows over 2001–2012,
 with every mapped field populated on 100% of them.
 
 ### What it changes
 
 | | Without | With |
 |---|---:|---:|
-| bank-quarters | 3,676 | 3,741 |
-| charter-quarters | 30,802 | 32,244 |
+| bank-quarters | <!--stats:plain-bank-quarters-->3,676<!--/stats--> | <!--stats:ffiec-bank-quarters-->3,763<!--/stats--> |
+| charter-quarters | <!--stats:plain-charter-quarters-->30,802<!--/stats--> | <!--stats:ffiec-charter-quarters-->32,283<!--/stats--> |
 | JPMorgan 2008Q3 loan growth | +44.2% | −2.0% |
 
 The JPMorgan line is the whole point. Washington Mutual arrives as a $307bn
@@ -324,9 +326,9 @@ shows up as a falling ratio instead of as silently different numbers:
 
 | Identity | Settles | Held |
 |---|---|---:|
-| `LNLSGR − LNATRES == LNLSNET` | `loans_total` is gross, not net of the allowance | 2,524 / 2,524 |
-| `NALNLS + P9ASSET == NCLNLS` | `nonaccrual_total` is nonaccrual **loans**, not assets | 2,517 / 2,524 |
-| `DRLNLS − CRLNLS == NTLNLS` | charge-offs and recoveries, not the net figure | 2,524 / 2,524 |
+| `LNLSGR − LNATRES == LNLSNET` | `loans_total` is gross, not net of the allowance | <!--stats:thrift-identity-gross-less-allowance-is-net-->2,749 / 2,749<!--/stats--> |
+| `NALNLS + P9ASSET == NCLNLS` | `nonaccrual_total` is nonaccrual **loans**, not assets | <!--stats:thrift-identity-noncurrent-is-nonaccrual-plus-90-->2,742 / 2,749<!--/stats--> |
+| `DRLNLS − CRLNLS == NTLNLS` | charge-offs and recoveries, not the net figure | <!--stats:thrift-identity-charge-offs-less-recoveries-is-net-->2,749 / 2,749<!--/stats--> |
 
 The third is not a nicety. `panel.with_nco` builds NCO as gross charge-offs
 less recoveries, so a net figure mapped to `nco_total` would be overwritten by
@@ -343,10 +345,10 @@ before the rollup exactly as it does the Call Report's own year-to-date flows.
   the way RC-C does, so a bank-quarter that includes one has loan categories
   its RC-C total does not cover and `rcc_residual` reads as an over-count —
   553 spurious `rcc_partition_over` flags, when it was computed anyway. It is
-  left null on those rows instead: 796 of 3,763, and M&T at 2003Q1, the one
+  left null on those rows instead: <!--stats:ffiec-partition-unchecked-->796<!--/stats--> of <!--stats:ffiec-bank-quarters-->3,763<!--/stats-->, and M&T at 2003Q1, the one
   genuine over-count in the panel, is among them because that row carries a
   thrift too. The evidence survives a level down — the partition still runs
-  over all 30,802 Call Report charter-quarters and still ties for 29,249 — and
+  over all <!--stats:ffiec-partition-checked-->30,802<!--/stats--> Call Report charter-quarters and still ties for <!--stats:ffiec-partition-tied-->29,249<!--/stats--> — and
   a build without `--tfr` keeps the holding-level check on every row. The
   trade is the thrifts or the cross-foot, per bank-quarter.
 - **A charter that filed keeps its Call Report row.** The thrifts moved onto
@@ -508,7 +510,8 @@ The existing rows change in four ways, all intended:
 ## Before and after
 
 `call_panel_coverage_delta.csv` has the full table; the build log prints its
-head. 1,929 bank-quarters became 3,676 (+1,747); 38 firms; 271 columns. The
+head. <!--stats:plain-delta-before-->1,929<!--/stats--> bank-quarters became <!--stats:plain-delta-after-->3,676<!--/stats--> (+<!--stats:plain-delta-added-->1,747<!--/stats-->);
+<!--stats:plain-firms-->38<!--/stats--> firms; <!--stats:plain-build-columns-->278<!--/stats--> columns. The
 firms that gained most are the ones whose 2026 entity is young and whose
 history is all predecessors — RBC US (City National, from 2001Q1), Barclays
 US, BNP Paribas USA (BancWest), UBS Americas — followed by the serial

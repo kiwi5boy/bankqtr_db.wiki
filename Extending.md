@@ -107,9 +107,30 @@ copies the handful the documents quote into the committed
 `data/panel_stats.json`. CI cross-checks that file against the panels on every
 fact they share, so a stale one is caught rather than propagated.
 
-**What is deliberately not automated.** Figures inside a narrative build record
-— what the 2001 extension measured at the time it was written, on
-[Going Back to 2001](Going-Back-to-2001) and
-[Extending to 2013](Extending-to-2013) — are observations with a date attached,
-not descriptions of the current panel. Rewriting them would falsify a record
-rather than update a count.
+**Recording both builds.** The documents compare the shipped `--tfr` panel
+against the plain one, and `data/out/` holds one build at a time. Each refresh
+files the build it finds under the variant its own `tfr` flag names and carries
+the other forward, so run it after each:
+
+```bash
+uv run python scripts/build_call_panel.py        && uv run python scripts/sync_doc_stats.py --refresh-stats
+uv run python scripts/build_call_panel.py --tfr  && uv run python scripts/sync_doc_stats.py --refresh-stats
+```
+
+Keys for the shipped build are unprefixed (`ffiec-charter-quarters`); the
+comparison build is `plain-` (`plain-bank-quarters`).
+
+**The test for whether a figure can be automated is whether the artefacts carry
+_both halves_ of it.** `72 of the 72 non-filing depositories resolve, for 2,749
+quarterly rows` is safe — `sought`, `resolved` and `rows` are all recorded by the
+same build, so the sentence stays internally consistent however it moves.
+
+[Extending to 2013](Extending-to-2013) fails that test and is left alone. Its
+figures are paired with counterparts nothing records — `1,648 x 456`, `29 of 31
+banks`, quality flags `363 → 330`. Refreshing one side of such a pair would
+produce a claim that was never true of any build, which is worse than a stale
+one. That page carries a note saying so.
+
+This is also why `scripts/build_call_panel.py` records `partition` and `tfr` in
+its build info: those numbers were previously only logged, and a figure that
+exists only in a log line is one nothing can check a document against.

@@ -1,6 +1,14 @@
 *The build record for the XBRL back-extension: what the pre-CECL dialect required,
 what the plan got wrong, and what it changed in the rows that already existed.*
 
+> **The figures on this page are as-measured, and are not kept in sync with the
+> live panel.** Unlike the counts elsewhere in this wiki, they are not wrapped in
+> [stats sentinels](Extending#counts-quoted-in-prose), because almost every one is
+> half of a pair measured together by hand — `1,648 x 456`, `29 of 31 banks`,
+> quality flags `363 → 330`. Nothing records the other half, so refreshing one
+> side would produce a claim that was never true of any build. Read them as
+> observations from the run that produced them.
+
 
 Findings from a feasibility pass, recorded before any code changed. Every
 number below was measured against live EDGAR data (FY2013 10-K instance
