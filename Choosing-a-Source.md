@@ -7,9 +7,9 @@ they disagree.
 | Source | SEC EDGAR — XBRL, filing HTML, IR supplements | FFIEC — CDR bulk Call Reports, NIC structure |
 | Entity | the **holding company**, as it reports itself | its **bank charters**, summed |
 | Categories | the filing's own disclosure choices | the form's fixed lines |
-| Window | 2013Q1 – 2026Q2 | 2001Q1 – 2026Q2 |
-| Rows / firms | 1,648 over 31 | 3,763 over 38 |
-| Columns | 548 | 279 |
+| Window | <!--stats:edgar-window-->2013Q1 – 2026Q2<!--/stats--> | <!--stats:ffiec-window-->2001Q1 – 2026Q2<!--/stats--> |
+| Rows / firms | <!--stats:edgar-rows-->1,648<!--/stats--> over <!--stats:edgar-banks-->31<!--/stats--> | <!--stats:ffiec-rows-->3,763<!--/stats--> over <!--stats:ffiec-banks-->38<!--/stats--> |
+| Columns | <!--stats:edgar-cols-->548<!--/stats--> | <!--stats:ffiec-cols-->279<!--/stats--> |
 | Output | `panel.parquet` | `call_panel.parquet` |
 
 ## Pick by question

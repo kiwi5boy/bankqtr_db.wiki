@@ -66,3 +66,50 @@ packages extend differently because their sources do.
   must keep `test_predecessor_and_successor_in_the_same_quarter_are_not_both_summed`
   green.
 
+
+## Counts quoted in prose
+
+Figures that describe a *build* rather than the text — row counts, column
+counts, the window, the number of tests — are **not maintained by hand**. They
+drifted once already: the README claimed 3,741 bank-quarters while the parquet
+beside it held 3,763, and nothing rendered differently.
+
+Each is wrapped in a sentinel, in the README and in these wiki pages alike:
+
+```markdown
+the FFIEC panel — <!--stats:ffiec-extent-->3,763 rows, 38 firms, 279 columns<!--/stats-->
+```
+
+`scripts/sync_doc_stats.py` rewrites what sits between the markers. The comment
+renders as nothing, so the sentence still reads like a sentence.
+
+```bash
+uv run python scripts/sync_doc_stats.py --check              # fail if stale
+uv run python scripts/sync_doc_stats.py --write              # rewrite in place
+uv run python scripts/sync_doc_stats.py --write --wiki ../bankqtr_db.wiki
+uv run python scripts/sync_doc_stats.py --refresh-stats      # after a full build
+```
+
+The `.github/workflows/doc-stats.yml` workflow runs this on every push to `main`
+that touches a panel, the tests or the script, and pushes the corrected README
+and wiki back. A pull request gets `--check` instead, which reports rather than
+rewrites.
+
+**Adding a new figure.** Add the key to `values()` in the script, then wrap the
+number in the document. An unknown sentinel key is always an error, so a typo
+fails the build rather than silently leaving the old number in place.
+
+**Where the numbers come from.** `data/*.parquet` are committed, so CI reads
+them directly — they are the authority for rows, columns, distinct banks and the
+window. Figures only a full build knows, such as charter-quarters, live in
+`data/out/call_panel_build_info.json`, which is gitignored; `--refresh-stats`
+copies the handful the documents quote into the committed
+`data/panel_stats.json`. CI cross-checks that file against the panels on every
+fact they share, so a stale one is caught rather than propagated.
+
+**What is deliberately not automated.** Figures inside a narrative build record
+— what the 2001 extension measured at the time it was written, on
+[Going Back to 2001](Going-Back-to-2001) and
+[Extending to 2013](Extending-to-2013) — are observations with a date attached,
+not descriptions of the current panel. Rewriting them would falsify a record
+rather than update a count.

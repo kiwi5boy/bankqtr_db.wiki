@@ -4,8 +4,8 @@ provenance and coverage reporting attached.
 
 | Package | Source | Entity | Output | Window |
 |---|---|---|---|---|
-| `bankqtr_db` | SEC EDGAR — XBRL, filing HTML, IR supplements | the holding company, as it reports itself | `panel.parquet` | 2013Q1 – 2026Q2 |
-| `callrpt_db` | FFIEC — CDR bulk Call Reports, NIC structure data | its bank charters, summed | `call_panel.parquet` | 2001Q1 – 2026Q2 |
+| `bankqtr_db` | SEC EDGAR — XBRL, filing HTML, IR supplements | the holding company, as it reports itself | `panel.parquet` | <!--stats:edgar-window-->2013Q1 – 2026Q2<!--/stats--> |
+| `callrpt_db` | FFIEC — CDR bulk Call Reports, NIC structure data | its bank charters, summed | `call_panel.parquet` | <!--stats:ffiec-window-->2001Q1 – 2026Q2<!--/stats--> |
 
 They are not redundant. The EDGAR panel is what the market sees and covers the
 whole consolidated firm; the FFIEC panel is a regulatory filing on a fixed form,
@@ -76,6 +76,6 @@ charge-off entering the panel as a $1.4bn recovery, Bank of America's $225bn
 performing book reported as 30-day delinquency, US Bancorp's leveraged lending at
 $1.18 trillion against a $381bn loan book.
 
-That is why there are 308 tests for what is nominally a data pull, why scale that
+That is why there are <!--stats:tests-->308<!--/stats--> tests for what is nominally a data pull, why scale that
 cannot be established is dropped rather than guessed, and why coverage is
 reported rather than assumed. The catalogue is on [Traps](Traps).

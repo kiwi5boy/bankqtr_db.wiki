@@ -137,7 +137,7 @@ includes owner-occupied. Use one source or the other, not a mixture.
 
 **How do I know where a number came from?**
 Every EDGAR column has a `<column>__source` beside it: `xbrl`, `html`, `ir` or
-`derived_ir`. 271 of the panel's 548 columns are provenance.
+`derived_ir`. <!--stats:edgar-provenance-cols-->271<!--/stats--> of the panel's <!--stats:edgar-cols-->548<!--/stats--> columns are provenance.
 
 **Are the flows quarterly or year-to-date?**
 Quarterly in both panels. Getting there is different: on the EDGAR side
@@ -163,7 +163,7 @@ only where a filing carries nothing else. Getting that backwards rewrites the
 modern panel rather than extending it — see
 [Extending to 2013](Extending-to-2013).
 
-**Why are there 308 tests for a data pull?**
+**Why are there <!--stats:tests-->308<!--/stats--> tests for a data pull?**
 Because every one corresponds to a defect that produced plausible but wrong
 numbers — nothing raised, and the panel still rendered. The catalogue is on
 [Traps](Traps).

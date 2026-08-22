@@ -1,4 +1,4 @@
-The panels are wide — 548 columns on the EDGAR side, 279 on the FFIEC side — so
+The panels are wide — <!--stats:edgar-cols-->548<!--/stats--> columns on the EDGAR side, <!--stats:ffiec-cols-->279<!--/stats--> on the FFIEC side — so
 this page documents the **naming scheme** rather than enumerating every column.
 Once the scheme is clear the columns are predictable, and `panel_coverage.csv` /
 `call_panel_coverage.csv` tell you which of them are actually populated for a
@@ -83,7 +83,7 @@ wherever their inputs exist, so a null ratio means a null input.
 
 ## Provenance — EDGAR only
 
-**271 of the EDGAR panel's 548 columns are `<column>__source`.** Each records
+**<!--stats:edgar-provenance-cols-->271<!--/stats--> of the EDGAR panel's <!--stats:edgar-cols-->548<!--/stats--> columns are `<column>__source`.** Each records
 which tier produced the value beside it:
 
 | Value | Came from |
