@@ -163,7 +163,7 @@ only where a filing carries nothing else. Getting that backwards rewrites the
 modern panel rather than extending it — see
 [Extending to 2013](Extending-to-2013).
 
-**Why are there <!--stats:tests-->380<!--/stats--> tests for a data pull?**
+**Why are there <!--stats:tests-->410<!--/stats--> tests for a data pull?**
 Because every one corresponds to a defect that produced plausible but wrong
 numbers — nothing raised, and the panel still rendered. The catalogue is on
 [Traps](Traps).

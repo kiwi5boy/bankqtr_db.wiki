@@ -1,7 +1,7 @@
 Every trap catalogued in this project shares one property: it produced a
 **plausible, non-raising, wrong number**. Nothing threw, the panel still
 rendered, and the value was wrong. That is the failure mode this codebase is
-organised against, and why there are <!--stats:tests-->380<!--/stats--> tests for what is nominally a data
+organised against, and why there are <!--stats:tests-->410<!--/stats--> tests for what is nominally a data
 pull.
 
 This page indexes them by *failure mode* rather than by module, because the same
