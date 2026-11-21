@@ -575,8 +575,8 @@ than merely fast:
 
 That last point was verified rather than argued: building the whole panel
 serially (`BANKQTR_WORKERS=1`) and in parallel gives byte-identical output --
-the same <!--stats:edgar-input-xbrl-facts-->339,180<!--/stats--> facts and the same
-<!--stats:edgar-rows-->1,648<!--/stats--> x <!--stats:edgar-cols-->548<!--/stats--> panel, `DataFrame.equals` true for both.
+the same <!--stats:edgar-input-xbrl-facts-->341,076<!--/stats--> facts and the same
+<!--stats:edgar-rows-->1,676<!--/stats--> x <!--stats:edgar-cols-->548<!--/stats--> panel, `DataFrame.equals` true for both.
 
 | | before | after |
 |---|---|---|
@@ -623,7 +623,7 @@ quietly lost a tenth of their value. At one *thousandth* -- still 150x the
 worst rounding across a handful of components reported in millions -- the
 identity fires and the coincidence does not.
 
-One row in <!--stats:edgar-rows-->1,648<!--/stats--> changes: Wells Fargo 2022Q3, 1.327tn to **931.3bn**, and
+One row in <!--stats:edgar-rows-->1,676<!--/stats--> changes: Wells Fargo 2022Q3, 1.327tn to **931.3bn**, and
 `loans_to_assets` with it, from 70.7% to 49.6%.
 
 `taxonomy.OVERLAPPING` is retired in the same change. It declared this hazard

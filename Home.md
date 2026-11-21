@@ -4,8 +4,8 @@ provenance and coverage reporting attached.
 
 | Package | Source | Entity | Output | Window |
 |---|---|---|---|---|
-| `bankqtr_db` | SEC EDGAR — XBRL, filing HTML, IR supplements | the holding company, as it reports itself | `panel.parquet` | <!--stats:edgar-window-->2013Q1 – 2026Q2<!--/stats--> |
-| `callrpt_db` | FFIEC — CDR bulk Call Reports, NIC structure data | its bank charters, summed | `call_panel.parquet` | <!--stats:ffiec-window-->2001Q1 – 2026Q2<!--/stats--> |
+| `bankqtr_db` | SEC EDGAR — XBRL, filing HTML, IR supplements | the holding company, as it reports itself | `panel.parquet` | <!--stats:edgar-window-->2013Q1 – 2026Q3<!--/stats--> |
+| `callrpt_db` | FFIEC — CDR bulk Call Reports, NIC structure data | its bank charters, summed | `call_panel.parquet` | <!--stats:ffiec-window-->2001Q1 – 2026Q3<!--/stats--> |
 
 They are not redundant. The EDGAR panel is what the market sees and covers the
 whole consolidated firm; the FFIEC panel is a regulatory filing on a fixed form,

@@ -7,8 +7,8 @@ they disagree.
 | Source | SEC EDGAR — XBRL, filing HTML, IR supplements | FFIEC — CDR bulk Call Reports, NIC structure |
 | Entity | the **holding company**, as it reports itself | its **bank charters**, summed |
 | Categories | the filing's own disclosure choices | the form's fixed lines |
-| Window | <!--stats:edgar-window-->2013Q1 – 2026Q2<!--/stats--> | <!--stats:ffiec-window-->2001Q1 – 2026Q2<!--/stats--> |
-| Rows / firms | <!--stats:edgar-rows-->1,648<!--/stats--> over <!--stats:edgar-banks-->31<!--/stats--> | <!--stats:ffiec-rows-->3,763<!--/stats--> over <!--stats:ffiec-banks-->38<!--/stats--> |
+| Window | <!--stats:edgar-window-->2013Q1 – 2026Q3<!--/stats--> | <!--stats:ffiec-window-->2001Q1 – 2026Q3<!--/stats--> |
+| Rows / firms | <!--stats:edgar-rows-->1,676<!--/stats--> over <!--stats:edgar-banks-->31<!--/stats--> | <!--stats:ffiec-rows-->3,798<!--/stats--> over <!--stats:ffiec-banks-->38<!--/stats--> |
 | Columns | <!--stats:edgar-cols-->548<!--/stats--> | <!--stats:ffiec-cols-->279<!--/stats--> |
 | Output | `panel.parquet` | `call_panel.parquet` |
 
@@ -79,8 +79,8 @@ the point:
 On the EDGAR side it is an *estimate of coherence* — categories may overlap or be
 partial, so filter on it before ranking peers. On the FFIEC side it is an
 **arithmetic identity**, and a departure from 100 is a measurable quantity of
-loans in no category. Across <!--stats:ffiec-partition-checked-->30,802<!--/stats--> charter-quarters the leaves tie to
-RC-C's own total exactly in <!--stats:ffiec-partition-tied-->29,249<!--/stats--> of them (<!--stats:ffiec-partition-tied-pct-->95.0<!--/stats-->%).
+loans in no category. Across <!--stats:ffiec-partition-checked-->31,404<!--/stats--> charter-quarters the leaves tie to
+RC-C's own total exactly in <!--stats:ffiec-partition-tied-->29,851<!--/stats--> of them (<!--stats:ffiec-partition-tied-pct-->95.1<!--/stats-->%).
 
 See [EDGAR Panel](EDGAR-Panel) for why the XBRL figure cannot be an identity, and
 [Call Reports](Call-Reports) for what the residual is when it is not 100.

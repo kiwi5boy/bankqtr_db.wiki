@@ -7,7 +7,7 @@ own totals — numbers that can be *checked* rather than merely believed.
 ```bash
 export BANKQTR_UA="you@yourdomain.com"
 
-uv run python scripts/fetch_call.py                         # ~850 MB, 102 quarters + NIC files
+uv run python scripts/fetch_call.py                         # ~850 MB, 103 quarters + NIC files
 uv run python scripts/resolve_rssd.py --write-config        # bank -> RSSD, once
 uv run python scripts/build_call_panel.py                   # 2001Q1 onward, with lineage
 uv run python scripts/build_call_panel.py --since 2013-01-01 --no-lineage   # the 2026 RSSDs' own subtrees only
@@ -51,8 +51,8 @@ categories may overlap.
 | `bankqtr_db` (XBRL) | 90.0 | — |
 | `callrpt_db` (Call Report) | **100.0** | 93.0 |
 
-Across <!--stats:ffiec-partition-checked-->30,802<!--/stats--> charter-quarters the leaves tie to RC-C's own total
-**exactly** in <!--stats:ffiec-partition-tied-->29,249<!--/stats--> of them (<!--stats:ffiec-partition-tied-pct-->95.0<!--/stats-->%), on the 2001 form as on the 2026 one. None of the
+Across <!--stats:ffiec-partition-checked-->31,404<!--/stats--> charter-quarters the leaves tie to RC-C's own total
+**exactly** in <!--stats:ffiec-partition-tied-->29,851<!--/stats--> of them (<!--stats:ffiec-partition-tied-pct-->95.1<!--/stats-->%), on the 2001 form as on the 2026 one. None of the
 remainder is an over-count beyond a handful of 2001 filers' own arithmetic
 (a few thousand dollars on books of tens of millions); the rest is
 under-allocation with a single cause described under *What it does not buy*
@@ -106,7 +106,7 @@ that measure; by 2026Q2 all thirty-five are complete.
 None of these has a total on the form to cross-foot against, so they are
 checked as **bounds** rather than partitions — `mdrm.BoundCheck`, which
 asserts only what the form guarantees, that a subset cannot exceed the set it
-is drawn from. All three hold on every one of the <!--stats:ffiec-bank-quarters-->3,763<!--/stats--> bank-quarters. That is
+is drawn from. All three hold on every one of the <!--stats:ffiec-bank-quarters-->3,798<!--/stats--> bank-quarters. That is
 a guard rail and not evidence: what established the mappings was the label
 row.
 
@@ -120,7 +120,7 @@ and their ratios) and never spliced into the Basel III columns;
 `tier1_leverage_ratio` is the one series that spans both, and the build info
 says where its numerator's definition steps.
 
-**Depth.** 102 quarters back to 2001Q1 — two full credit cycles, including
+**Depth.** 103 quarters back to 2001Q1 — two full credit cycles, including
 2007–2009, which the 2013-start EDGAR panel does not reach — and, because
 each firm is followed through its predecessors, the 2007 rows are Wells Fargo
 *and* Wachovia, PNC *and* National City, Truist as BB&T *and* SunTrust *and*
@@ -164,7 +164,7 @@ case: $29.5bn consolidated against $15.6bn domestic, with $4.9bn of the
 difference belonging to lines that have no foreign column to sit in. This is
 reported, not hidden — as `loans_unallocated` in dollars, as `rcc_residual_pct`
 as a share, and as the `rcc_partition_under` flag, which fires on
-<!--stats:plain-flag-rcc-partition-under-->1,308<!--/stats--> of <!--stats:plain-bank-quarters-->3,676<!--/stats--> bank-quarters. The only other arithmetic flags the build raises are one
+<!--stats:plain-flag-rcc-partition-under-->1,308<!--/stats--> of <!--stats:plain-bank-quarters-->3,711<!--/stats--> bank-quarters. The only other arithmetic flags the build raises are one
 `rcc_partition_over` — $8,000 on M&T's $70bn book in 2003Q1, a filer's own
 rounding — and one `nonaccrual_exceeds_loans`, at Ameriprise Bank in 2012Q3,
 when nearly its whole book was held for sale and so outside `loans_total`.

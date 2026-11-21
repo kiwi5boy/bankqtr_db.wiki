@@ -19,7 +19,7 @@ the network, so a rebuild is reproducible.
 
 | File | Contents |
 |---|---|
-| `call_panel.parquet` / `.csv` | the holding-company panel — one row per firm-quarter, <!--stats:ffiec-banks-->38<!--/stats--> firms, <!--stats:ffiec-window-->2001Q1 – 2026Q2<!--/stats--> |
+| `call_panel.parquet` / `.csv` | the holding-company panel — one row per firm-quarter, <!--stats:ffiec-banks-->38<!--/stats--> firms, <!--stats:ffiec-window-->2001Q1 – 2026Q3<!--/stats--> |
 | `call_panel_charters.parquet` | one row per **bank charter** per quarter, each with the predecessor it came through |
 | `call_panel_coverage.csv` | per bank and variable: how many quarters are populated |
 | `call_panel_coverage_delta.csv` | before/after the lineage extension: quarters added per firm, and how many carry predecessor history |
@@ -41,12 +41,12 @@ by the FFIEC build and compare the two panels bank-quarter by bank-quarter — s
 
 Row counts depend on the flags, so `call_panel_build_info.json` is the authority
 for any given build rather than a number written here. The panel currently
-published on the [downloads page](https://keithcsqueensu.github.io/bankqtr_db/)
+published on the [downloads page](https://kiwi5boy.github.io/bankqtr_db/)
 is a `--tfr` build:
 
 | | Bank-quarters | Charter-quarters |
 |---|---:|---:|
-| shipped `--tfr` build | <!--stats:ffiec-rows-->3,763<!--/stats--> | <!--stats:ffiec-charter-quarters-->32,283<!--/stats--> |
+| shipped `--tfr` build | <!--stats:ffiec-rows-->3,798<!--/stats--> | <!--stats:ffiec-charter-quarters-->32,898<!--/stats--> |
 
 A build **without** `--tfr` yields fewer of both — the thrifts sit in the lineage
 and contribute nothing. It also keeps the holding-level partition check on every

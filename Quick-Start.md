@@ -20,7 +20,7 @@ data except the cached submissions the RSSD resolver reads EINs from. It
 starts at **2001Q1** and follows each firm back through its predecessors:
 
 ```bash
-uv run python scripts/fetch_call.py                      # 102 quarters, ~850 MB
+uv run python scripts/fetch_call.py                      # 103 quarters, ~850 MB
 uv run python scripts/build_call_panel.py                # 2001Q1 onward, with lineage
 uv run python scripts/fetch_call.py --tfr                # the thrifts CDR has nothing for
 uv run python scripts/build_call_panel.py --tfr          # ...folded in

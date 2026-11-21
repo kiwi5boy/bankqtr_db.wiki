@@ -77,7 +77,7 @@ beside it held 3,763, and nothing rendered differently.
 Each is wrapped in a sentinel, in the README and in these wiki pages alike:
 
 ```markdown
-the FFIEC panel — <!--stats:ffiec-extent-->3,763 rows, 38 firms, 279 columns<!--/stats-->
+the FFIEC panel — <!--stats:ffiec-extent-->3,798 rows, 38 firms, 279 columns<!--/stats-->
 ```
 
 `scripts/sync_doc_stats.py` rewrites what sits between the markers. The comment
